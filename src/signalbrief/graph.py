@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import time
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -149,7 +149,7 @@ def run_briefing(topic: str) -> Briefing:
     final_state: ResearchState = build_graph().invoke({"topic": cleaned, "agent_events": []})
     return Briefing(
         topic=cleaned,
-        generated_at=datetime.now(UTC),
+        generated_at=datetime.now(timezone.utc),
         executive_summary=final_state["executive_summary"],
         key_facts=final_state["key_facts"],
         metrics=final_state["metrics"],
