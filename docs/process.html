@@ -6,7 +6,7 @@
     <title>SignalBrief · Method</title>
     <meta
       name="description"
-      content="Compare company performance using SEC filings. Check the original disclosures, inspect the calculations and export a research brief."
+      content="See how SignalBrief researches companies, checks references and compares annual filings."
     />
     <meta name="theme-color" content="#000000" />
     <meta
@@ -39,11 +39,24 @@
       </header>
       <main class="reading kp-rule">
         <div class="eyebrow"><i></i> Method</div>
-        <h1>From filing to finding<span>.</span></h1>
+        <h1>From question to evidence<span>.</span></h1>
         <p class="kp-lead">
-          Each run sends the tickers you select to a Python service. A six-step
-          LangGraph workflow processes each company. The browser compares the
-          results.
+          Llama 3.3 identifies the company and search terms. SignalBrief checks
+          annual filings, Wikipedia background and Google News headlines in
+          parallel. A second model call weighs the evidence and drafts the
+          brief. Each citation opens the original source.
+        </p>
+        <p class="kp-lead">
+          Headline evidence covers titles only. The service checks reference
+          numbers and figures against the retrieved text. A valid reference can
+          still be misinterpreted. Verify important claims.
+        </p>
+        <a class="kp-action primary" href="./#ask">Research a company →</a>
+        <h2>Compare filings</h2>
+        <p class="kp-lead">
+          The comparison sends your selected tickers to a Python service. A
+          six-step LangGraph workflow processes each company. The browser
+          compares the results.
         </p>
         <a class="kp-action primary" href="./#desk">Run analysis →</a>
         <div class="steps kp-rule">

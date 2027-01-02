@@ -1,1 +1,6 @@
-{"functions":{"api/brief.py":{"maxDuration":30,"includeFiles":"tickers.json"}}}
+{
+  "functions": {
+    "api/brief.py": { "maxDuration": 30, "includeFiles": "tickers.json" },
+    "api/sources.py": { "maxDuration": 12, "includeFiles": "tickers.json" }
+  }
+}

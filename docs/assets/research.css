@@ -441,3 +441,27 @@
     font-size: 30px;
   }
 }
+#research-modes {
+  border-top: 1px solid #292929;
+  padding: 18px 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+#research-modes > a {
+  color: #aaa;
+  font-size: 14px;
+}
+#research-modes > a:hover {
+  color: var(--kp-key);
+}
+#ask,
+#desk {
+  scroll-margin-top: 95px;
+}
+@media (max-width: 600px) {
+  #research-modes > a {
+    display: none;
+  }
+}

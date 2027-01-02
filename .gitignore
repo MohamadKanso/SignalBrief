@@ -13,3 +13,7 @@ build/
 *.egg-info/
 .streamlit/secrets.toml
 
+
+node_modules/
+.wrangler/
+.dev.vars*

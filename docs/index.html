@@ -6,7 +6,7 @@
     <title>SignalBrief · Research desk</title>
     <meta
       name="description"
-      content="Compare company performance using SEC filings. Check the original disclosures, inspect the calculations and export a research brief."
+      content="Ask a company question. Get a sourced AI brief or compare the original SEC figures."
     />
     <meta name="theme-color" content="#000000" />
     <meta
@@ -41,10 +41,10 @@
 
       <section class="hero kp-rule">
         <div>
-          <h1>Two companies.<br />One research brief<span>.</span></h1>
+          <h1>Ask a question.<br />Check the evidence<span>.</span></h1>
           <p>
-            Compare growth and profitability using annual SEC filings. Check the
-            maths against the original reports.
+            Research a company using annual reports and recent headlines. Get a
+            brief with sources, risks and open questions.
           </p>
         </div>
         <div class="art">
@@ -52,90 +52,109 @@
           ><button id="motion" aria-label="Pause animation">Ⅱ</button>
         </div>
       </section>
-      <main id="desk" class="kp-rule">
-        <div class="runhead">
-          <h2>Company comparison</h2>
+      <main>
+        <div id="research-modes">
+          <div class="tabs" role="group" aria-label="Choose a research tool">
+            <button data-desk="ask" aria-controls="ask" aria-pressed="true">
+              AI research
+            </button>
+            <button data-desk="desk" aria-controls="desk" aria-pressed="false">
+              Compare filings
+            </button>
+          </div>
           <a href="process.html">How it works ↗</a>
         </div>
-        <form id="companies">
-          <div class="pick">
-            <label for="first"><i></i>Company</label
-            ><input
-              id="first"
-              placeholder="Name or ticker"
-              maxlength="90"
-              value="NVDA"
-              autocomplete="off"
-              spellcheck="false"
-              required
-            />
-            <div class="options" hidden></div>
-            <small></small>
-          </div>
-          <div class="pick">
-            <label for="second"><i></i>Compare with</label
-            ><input
-              id="second"
-              placeholder="Optional"
-              maxlength="90"
-              value="AMD"
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <div class="options" hidden></div>
-            <small></small>
-          </div>
-          <button type="submit" class="kp-action primary" id="run">
-            Run analysis →
-          </button>
-        </form>
-        <div class="pairs">
-          <span>Quick runs</span
-          ><button data-pair="AAPL,MSFT">Apple vs Microsoft</button
-          ><button data-pair="GOOGL,META">Alphabet vs Meta</button
-          ><button data-pair="AMZN,WMT">Amazon vs Walmart</button>
-        </div>
-        <div id="activity" role="status" aria-live="polite"></div>
-        <section id="result" tabindex="-1" hidden>
-          <div class="report kp-rule">
-            <div class="eyebrow"><i></i><span id="caption"></span></div>
-            <h2 id="finding"></h2>
-            <p id="context"></p>
-            <div class="actions">
-              <a href="#proof">Check the numbers ↓</a
-              ><button id="download">Download brief ↓</button
-              ><button id="json">JSON ↓</button>
-            </div>
-          </div>
-          <div class="runhead">
-            <h2>Financial performance</h2>
-            <small>Fiscal year ending</small>
-          </div>
-          <div class="measures">
-            <button data-key="revenue" aria-pressed="true">Revenue</button
-            ><button data-key="margin">Operating margin</button
-            ><button data-key="profit">Net income</button
-            ><button data-key="research">R&amp;D spend</button>
-          </div>
-          <div id="viz"></div>
-          <div id="proof">
-            <div class="runhead">
-              <h2>Source filings</h2>
-              <small>USD · Form 10-K</small>
-            </div>
-            <div id="details"></div>
-          </div>
-          <details id="trace">
-            <summary>View LangGraph run details</summary>
-            <div></div>
-          </details>
+        <section id="ask" aria-label="Company intelligence">
+          <signal-desk><a href="#desk">Compare annual reports</a></signal-desk>
+          <noscript>Enable JavaScript to research companies.</noscript>
         </section>
-        <aside class="info kp-rule">
-          Search by company or ticker. Requires two comparable years in a US
-          GAAP 10-K. <a href="archive.html">Analyse your own text ↗</a>
-        </aside>
-        <noscript>Enable JavaScript to run a comparison.</noscript>
+        <section id="desk" class="kp-rule" hidden>
+          <div class="runhead">
+            <h2>Company comparison</h2>
+            <a href="process.html">How it works ↗</a>
+          </div>
+          <form id="companies">
+            <div class="pick">
+              <label for="first"><i></i>Company</label
+              ><input
+                id="first"
+                placeholder="Name or ticker"
+                maxlength="90"
+                value="NVDA"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <div class="options" hidden></div>
+              <small></small>
+            </div>
+            <div class="pick">
+              <label for="second"><i></i>Compare with</label
+              ><input
+                id="second"
+                placeholder="Optional"
+                maxlength="90"
+                value="AMD"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <div class="options" hidden></div>
+              <small></small>
+            </div>
+            <button type="submit" class="kp-action primary" id="run">
+              Run analysis →
+            </button>
+          </form>
+          <div class="pairs">
+            <span>Quick runs</span
+            ><button data-pair="AAPL,MSFT">Apple vs Microsoft</button
+            ><button data-pair="GOOGL,META">Alphabet vs Meta</button
+            ><button data-pair="AMZN,WMT">Amazon vs Walmart</button>
+          </div>
+          <div id="activity" role="status" aria-live="polite"></div>
+          <section id="result" tabindex="-1" hidden>
+            <div class="report kp-rule">
+              <div class="eyebrow"><i></i><span id="caption"></span></div>
+              <h2 id="finding"></h2>
+              <p id="context"></p>
+              <div class="actions">
+                <a href="#proof">Check the numbers ↓</a
+                ><button id="download">Download brief ↓</button
+                ><button id="json">JSON ↓</button>
+              </div>
+            </div>
+            <div class="runhead">
+              <h2>Financial performance</h2>
+              <small>Fiscal year ending</small>
+            </div>
+            <div class="measures">
+              <button data-key="revenue" aria-pressed="true">Revenue</button
+              ><button data-key="margin">Operating margin</button
+              ><button data-key="profit">Net income</button
+              ><button data-key="research">R&amp;D spend</button>
+            </div>
+            <div id="viz"></div>
+            <div id="proof">
+              <div class="runhead">
+                <h2>Source filings</h2>
+                <small>USD · Form 10-K</small>
+              </div>
+              <div id="details"></div>
+            </div>
+            <details id="trace">
+              <summary>View LangGraph run details</summary>
+              <div></div>
+            </details>
+          </section>
+          <aside class="info kp-rule">
+            Search by company or ticker. Requires two comparable years in a US
+            GAAP 10-K. <a href="archive.html">Analyse your own text ↗</a>
+          </aside>
+          <noscript>Enable JavaScript to run a comparison.</noscript>
+        </section>
       </main>
+      <script type="module" src="assets/mode.js"></script>
+      <script type="module" src="assets/intelligence.js"></script>
       <script defer src="assets/signal.js"></script>
       <script type="module" src="assets/research.js"></script>
       <footer class="kp-rule">

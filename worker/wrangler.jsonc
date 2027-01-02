@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "signalbrief-research",
+  "main": "index.mjs",
+  "compatibility_date": "2027-01-02",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "VISITOR",
+      "namespace_id": "9315021",
+      "simple": { "limit": 6, "period": 60 },
+    },
+    {
+      "name": "DESK",
+      "namespace_id": "9315022",
+      "simple": { "limit": 24, "period": 60 },
+    },
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 },
+  },
+}
