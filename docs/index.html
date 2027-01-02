@@ -6,7 +6,7 @@
     <title>SignalBrief · Research desk</title>
     <meta
       name="description"
-      content="Compare earnings across quarters or search your own notes. Check figures against the exact source text in a browser-based research desk."
+      content="Compare company performance using SEC filings. Check the original disclosures, inspect the calculations and export a research brief."
     />
     <meta name="theme-color" content="#000000" />
     <meta
@@ -16,6 +16,7 @@
     <link rel="icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="assets/scale.css" />
     <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/research.css" />
   </head>
   <body class="kp-page">
     <div class="kp-frame">
@@ -29,8 +30,9 @@
           />SignalBrief</a
         >
         <nav aria-label="Main">
-          <a href="index.html" aria-current="page">Demo</a
-          ><a href="process.html">Method</a><a href="why.html">About</a>
+          <a href="index.html" aria-current="page">Research</a
+          ><a href="archive.html">Notes</a><a href="process.html">Method</a
+          ><a href="why.html">About</a>
         </nav>
         <a class="kp-action" href="https://github.com/MohamadKanso/SignalBrief"
           >GitHub ↗</a
@@ -39,10 +41,10 @@
 
       <section class="hero kp-rule">
         <div>
-          <h1>Research briefs<br />you can verify<span>.</span></h1>
+          <h1>Two companies.<br />One research brief<span>.</span></h1>
           <p>
-            Compare earnings across quarters or search your own notes. See the
-            source behind every figure.
+            Compare growth and profitability using annual SEC filings. Check the
+            maths against the original reports.
           </p>
         </div>
         <div class="art">
@@ -51,79 +53,91 @@
         </div>
       </section>
       <main id="desk" class="kp-rule">
-        <div class="bar">
-          <div class="tabs" role="group" aria-label="Select sources">
-            <button aria-pressed="true">NVIDIA</button
-            ><button aria-pressed="false">Microsoft</button
-            ><button aria-pressed="false">Your text</button>
-          </div>
-          <button id="scope" aria-controls="periods" aria-expanded="false">
-            Loading notes…
-          </button>
-          <span id="local" hidden>Local only · 20,000 characters</span>
+        <div class="runhead">
+          <h2>Company comparison</h2>
+          <a href="process.html">How it works ↗</a>
         </div>
-        <div id="periods" hidden></div>
-        <form>
-          <textarea
-            id="notes"
-            hidden
-            maxlength="20000"
-            rows="5"
-            placeholder="Paste a report or your research notes here…"
-            aria-label="Your research notes"
-          ></textarea>
-          <div class="input">
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              aria-hidden="true"
-            >
-              <circle cx="10" cy="10" r="7.5" />
-              <path d="m16 16 6 6" />
-            </svg>
-            <input
-              id="question"
-              aria-label="Research question"
-              placeholder="Ask a question or enter keywords"
-              maxlength="300"
+        <form id="companies">
+          <div class="pick">
+            <label for="first"><i></i>Company</label
+            ><input
+              id="first"
+              placeholder="Name or ticker"
+              maxlength="90"
+              value="NVDA"
+              autocomplete="off"
+              spellcheck="false"
               required
             />
-            <button id="run" disabled class="kp-action primary">
-              Run brief <span aria-hidden="true">→</span>
-            </button>
+            <div class="options" hidden></div>
+            <small></small>
           </div>
-          <div class="hints"></div>
+          <div class="pick">
+            <label for="second"><i></i>Compare with</label
+            ><input
+              id="second"
+              placeholder="Optional"
+              maxlength="90"
+              value="AMD"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div class="options" hidden></div>
+            <small></small>
+          </div>
+          <button type="submit" class="kp-action primary" id="run">
+            Run analysis →
+          </button>
         </form>
-        <noscript>Enable JavaScript to use the research desk.</noscript>
-        <p role="status" id="status"></p>
-        <section id="answer" tabindex="-1" hidden aria-label="Research brief">
-          <div class="analysis kp-rule">
-            <div class="summary">
-              <div class="eyebrow"><i></i> Brief <span id="count"></span></div>
-              <h2></h2>
-              <div class="actions">
-                <a href="#evidence">View evidence ↓</a>
-                <button id="save">Download JSON ↓</button>
-              </div>
+        <div class="pairs">
+          <span>Quick runs</span
+          ><button data-pair="AAPL,MSFT">Apple vs Microsoft</button
+          ><button data-pair="GOOGL,META">Alphabet vs Meta</button
+          ><button data-pair="AMZN,WMT">Amazon vs Walmart</button>
+        </div>
+        <div id="activity" role="status" aria-live="polite"></div>
+        <section id="result" tabindex="-1" hidden>
+          <div class="report kp-rule">
+            <div class="eyebrow"><i></i><span id="caption"></span></div>
+            <h2 id="finding"></h2>
+            <p id="context"></p>
+            <div class="actions">
+              <a href="#proof">Check the numbers ↓</a
+              ><button id="download">Download brief ↓</button
+              ><button id="json">JSON ↓</button>
             </div>
-            <div id="chart"></div>
           </div>
-          <section id="evidence">
-            <h2 class="kp-heading">Evidence</h2>
-            <div id="quotes"></div>
-          </section>
+          <div class="runhead">
+            <h2>Financial performance</h2>
+            <small>Fiscal year ending</small>
+          </div>
+          <div class="measures">
+            <button data-key="revenue" aria-pressed="true">Revenue</button
+            ><button data-key="margin">Operating margin</button
+            ><button data-key="profit">Net income</button
+            ><button data-key="research">R&amp;D spend</button>
+          </div>
+          <div id="viz"></div>
+          <div id="proof">
+            <div class="runhead">
+              <h2>Source filings</h2>
+              <small>USD · Form 10-K</small>
+            </div>
+            <div id="details"></div>
+          </div>
+          <details id="trace">
+            <summary>View LangGraph run details</summary>
+            <div></div>
+          </details>
         </section>
-        <details id="library">
-          <summary>Source notes</summary>
-          <div></div>
-        </details>
+        <aside class="info kp-rule">
+          Search by company or ticker. Requires two comparable years in a US
+          GAAP 10-K. <a href="archive.html">Analyse your own text ↗</a>
+        </aside>
+        <noscript>Enable JavaScript to run a comparison.</noscript>
       </main>
-      <script type="module" src="assets/desk.js"></script>
       <script defer src="assets/signal.js"></script>
+      <script type="module" src="assets/research.js"></script>
       <footer class="kp-rule">
         <a href="https://mohamadkanso.github.io/">Mohamad Kanso ↗</a
         ><a href="process.html">How it works →</a>

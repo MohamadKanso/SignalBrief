@@ -6,7 +6,7 @@
     <title>SignalBrief · Method</title>
     <meta
       name="description"
-      content="Compare earnings across quarters or search your own notes. Check figures against the exact source text in a browser-based research desk."
+      content="Compare company performance using SEC filings. Check the original disclosures, inspect the calculations and export a research brief."
     />
     <meta name="theme-color" content="#000000" />
     <meta
@@ -29,7 +29,7 @@
           />SignalBrief</a
         >
         <nav aria-label="Main">
-          <a href="index.html">Demo</a
+          <a href="index.html">Research</a><a href="archive.html">Notes</a
           ><a href="process.html" aria-current="page">Method</a
           ><a href="why.html">About</a>
         </nav>
@@ -37,64 +37,69 @@
           >GitHub ↗</a
         >
       </header>
-
       <main class="reading kp-rule">
         <div class="eyebrow"><i></i> Method</div>
-        <h1>From question to source<span>.</span></h1>
+        <h1>From filing to finding<span>.</span></h1>
         <p class="kp-lead">
-          SignalBrief finds relevant sentences, extracts figures and compares
-          matching measures across quarters. Each result keeps the text it came
-          from.
+          Each run sends the tickers you select to a Python service. A six-step
+          LangGraph workflow processes each company. The browser compares the
+          results.
         </p>
-        <a class="kp-action primary" href="./#desk">Run a brief →</a>
+        <a class="kp-action primary" href="./#desk">Run analysis →</a>
         <div class="steps kp-rule">
           <article>
-            <h2>01 &nbsp; Choose the evidence</h2>
+            <h2>01 &nbsp; Find the issuer</h2>
             <p>
-              Choose up to three quarters of NVIDIA or Microsoft earnings, or
-              paste text into the browser. The archive contains concise notes
-              written from 2025 releases. Each note links to the original
-              report.
+              Match the ticker to an SEC issuer ID. Two share classes of the
+              same business count as one company.
             </p>
           </article>
           <article>
-            <h2>02 &nbsp; Find a match</h2>
+            <h2>02 &nbsp; Retrieve the facts</h2>
             <p>
-              The reader looks for your keywords in the same sentence, with the
-              source title as context. It recognises variants such as “centre”
-              and “center”. If a question has no match, try fewer keywords.
+              Read structured financial disclosures from SEC EDGAR. The service
+              can reuse source data for 15 minutes. The run details show the
+              retrieval time and whether the source was cached.
             </p>
           </article>
           <article>
-            <h2>03 &nbsp; Check the calculation</h2>
+            <h2>03 &nbsp; Select the filing</h2>
             <p>
-              Only matching archive measures with the same unit qualify for
-              comparison. The change is the last value minus the first. Rates
-              use percentage points. Pasted notes return exact passages and
-              figures without inferred trends.
+              Use the latest fiscal year in a US GAAP 10-K. The filing accession
+              number identifies the exact report. Quarterly filings and amended
+              forms are excluded.
             </p>
           </article>
           <article>
-            <h2>04 &nbsp; Replay the brief</h2>
+            <h2>04 &nbsp; Match the periods</h2>
             <p>
-              Download the JSON file and open it in Replay in the Python app. It
-              reruns the question against the saved text. The file includes your
-              inputs, so treat it as carefully as the original notes.
+              Find up to three consecutive full years of USD revenue reported
+              under one accounting tag in the same filing. If the latest report
+              lacks a comparable pair, the analysis stops for that company.
+            </p>
+          </article>
+          <article>
+            <h2>05 &nbsp; Calculate changes</h2>
+            <p>
+              Revenue growth is the year-over-year change divided by prior
+              revenue. Operating margin is operating income divided by revenue.
+              Compare margins in percentage points. Companies can have different
+              fiscal calendars.
+            </p>
+          </article>
+          <article>
+            <h2>06 &nbsp; Write and inspect</h2>
+            <p>
+              Rules turn the calculated figures into a brief. Open each source
+              to check the amounts, dates and XBRL tags. Export the brief as
+              Markdown or download the underlying JSON.
             </p>
           </article>
         </div>
-        <h2>Inside the Python app</h2>
-        <p class="kp-lead">
-          A six-stage LangGraph workflow plans searches, gathers sources,
-          retrieves passages, extracts figures, flags language cues and writes
-          the brief. Pydantic checks citations against the saved text. Optional
-          live search uses Tavily. The public desk runs a local JavaScript
-          reader with the same matching rules.
-        </p>
         <a
           class="kp-action"
-          href="https://github.com/MohamadKanso/SignalBrief#run-locally"
-          >Run locally ↗</a
+          href="https://github.com/MohamadKanso/SignalBrief/tree/main/service"
+          >Inspect the Python code ↗</a
         >
       </main>
       <footer class="kp-rule">

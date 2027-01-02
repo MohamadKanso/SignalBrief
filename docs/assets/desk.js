@@ -115,7 +115,7 @@ function select(name) {
     input.onchange = () => {
       article.hidden = !input.checked;
       updateDates();
-      if (question.value.trim()) run(false);
+      clear();
     };
     article.append(sourceHeader(doc), el("p", doc.content));
     $("#library div").append(article);
@@ -132,7 +132,8 @@ function select(name) {
     };
     $(".hints").append(button);
   }
-  run(false);
+  $("#status").textContent =
+    "Run the question above or try a suggested search.";
 }
 
 function renderChart(trend) {
