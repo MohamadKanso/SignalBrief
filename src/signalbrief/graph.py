@@ -1,161 +1,161 @@
+"""Explicit, mutually exclusive source modes. Only live searches use the network."""
+
 from __future__ import annotations
 
-import time
 from datetime import datetime, timezone
+from time import perf_counter
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
 from signalbrief.extraction import (
+    DOWNSIDE,
+    UPSIDE,
     build_summary,
-    extract_key_facts,
     extract_metrics,
-    identify_opportunities,
-    identify_risks,
     score_sentiment,
+    signals,
 )
 from signalbrief.models import (
     AgentEvent,
     Briefing,
+    EvidenceSnippet,
     ExtractedFact,
     Metric,
-    Opportunity,
-    Risk,
-    Sentiment,
+    Signal,
     SourceDocument,
 )
 from signalbrief.rag import EvidenceIndex
-from signalbrief.search import SearchPlan, build_search_plan, collect_sources
+from signalbrief.search import SearchPlan, archives, build_search_plan, collect_sources, dedupe
 
 
-class ResearchState(TypedDict, total=False):
+class State(TypedDict, total=False):
     topic: str
-    plan: SearchPlan
+    mode: str
+    archive: str
     sources: list[SourceDocument]
-    index: EvidenceIndex
-    key_facts: list[ExtractedFact]
+    plan: SearchPlan
+    warnings: list[str]
+    matches: list[EvidenceSnippet]
     metrics: list[Metric]
-    risks: list[Risk]
-    opportunities: list[Opportunity]
-    sentiment: Sentiment
+    risks: list[Signal]
+    opportunities: list[Signal]
     executive_summary: str
-    agent_events: list[AgentEvent]
+    events: list[AgentEvent]
 
 
-def _event(agent: str, detail: str, latency_ms: int = 0) -> AgentEvent:
-    return AgentEvent(agent=agent, status="complete", detail=detail, latency_ms=latency_ms)
-
-
-def _timed(agent: str, detail: str, fn):
-    start = time.perf_counter()
-    result = fn()
-    latency_ms = int((time.perf_counter() - start) * 1000)
-    return result, _event(agent, detail, latency_ms)
-
-
-def planner_node(state: ResearchState) -> ResearchState:
-    plan, event = _timed(
-        "Planner",
-        "Converted the topic into targeted research queries.",
-        lambda: build_search_plan(state["topic"]),
-    )
-    return {"plan": plan, "agent_events": state.get("agent_events", []) + [event]}
-
-
-def searcher_node(state: ResearchState) -> ResearchState:
-    sources, event = _timed(
-        "Search Agent",
-        "Collected live or demo web sources and deduplicated them.",
-        lambda: collect_sources(state["plan"]),
-    )
-    return {"sources": sources, "agent_events": state.get("agent_events", []) + [event]}
-
-
-def reader_node(state: ResearchState) -> ResearchState:
-    index, event = _timed(
-        "Reader / RAG Agent",
-        "Chunked documents and built a retrieval index over source evidence.",
-        lambda: EvidenceIndex(state["sources"]),
-    )
-    return {"index": index, "agent_events": state.get("agent_events", []) + [event]}
-
-
-def extractor_node(state: ResearchState) -> ResearchState:
-    def run():
-        return extract_key_facts(state["topic"], state["index"]), extract_metrics(state["sources"])
-
-    (facts, metrics), event = _timed(
-        "Extraction Agent",
-        "Pulled facts and numeric signals into typed Pydantic objects.",
-        run,
-    )
-    return {"key_facts": facts, "metrics": metrics, "agent_events": state.get("agent_events", []) + [event]}
-
-
-def analyst_node(state: ResearchState) -> ResearchState:
-    def run():
-        return (
-            identify_risks(state["index"]),
-            identify_opportunities(state["index"]),
-            score_sentiment(state["sources"]),
-        )
-
-    (risks, opportunities, sentiment), event = _timed(
-        "Risk / Opportunity Agent",
-        "Scored downside, upside, and sentiment drivers from retrieved evidence.",
-        run,
-    )
+def plan(s: State):
     return {
-        "risks": risks,
-        "opportunities": opportunities,
-        "sentiment": sentiment,
-        "agent_events": state.get("agent_events", []) + [event],
+        "plan": build_search_plan(s["topic"]) if s["mode"] == "live" else SearchPlan(s["topic"], [])
     }
 
 
-def writer_node(state: ResearchState) -> ResearchState:
-    summary, event = _timed(
-        "Briefing Writer",
-        "Synthesised the final executive summary from structured evidence.",
-        lambda: build_summary(state["topic"], state["key_facts"], state["sentiment"]),
-    )
-    return {"executive_summary": summary, "agent_events": state.get("agent_events", []) + [event]}
+def gather(s: State):
+    if s["mode"] == "live":
+        sources, warnings = collect_sources(s["plan"])
+        return {"sources": sources, "warnings": warnings}
+    if s["mode"] == "archive":
+        docs = archives().get(s["archive"], [])
+        if not docs:
+            raise ValueError("Choose NVIDIA or Microsoft.")
+        return {"sources": docs}
+    return {"sources": dedupe(s["sources"])}
+
+
+def retrieve(s: State):
+    matches = EvidenceIndex(s["sources"]).search(s["topic"])
+    if s["mode"] == "archive":
+        order = {src.url: i for i, src in enumerate(s["sources"])}
+        matches.sort(key=lambda e: (order[e.source_url], e.start))
+    return {"matches": matches}
+
+
+def extract(s: State):
+    return {"metrics": extract_metrics(s["matches"])}
+
+
+def analyse(s: State):
+    return {
+        "risks": signals(s["matches"], DOWNSIDE),
+        "opportunities": signals(s["matches"], UPSIDE),
+    }
+
+
+def write(s: State):
+    return {"executive_summary": build_summary(s["matches"], s["metrics"], s["mode"] == "archive")}
+
+
+def traced(step, label):
+    def execute(s: State):
+        start = perf_counter()
+        result = step(s)
+        event = AgentEvent(
+            agent=label,
+            status="partial" if result.get("warnings") else "complete",
+            detail=", ".join(f"{len(v)} {k}" for k, v in result.items() if isinstance(v, list))
+            or s["mode"],
+            latency_ms=round((perf_counter() - start) * 1000),
+        )
+        return {**result, "events": [*s["events"], event]}
+
+    return execute
 
 
 def build_graph():
-    graph = StateGraph(ResearchState)
-    graph.add_node("planner", planner_node)
-    graph.add_node("searcher", searcher_node)
-    graph.add_node("reader", reader_node)
-    graph.add_node("extractor", extractor_node)
-    graph.add_node("analyst", analyst_node)
-    graph.add_node("writer", writer_node)
-
-    graph.add_edge(START, "planner")
-    graph.add_edge("planner", "searcher")
-    graph.add_edge("searcher", "reader")
-    graph.add_edge("reader", "extractor")
-    graph.add_edge("extractor", "analyst")
-    graph.add_edge("analyst", "writer")
-    graph.add_edge("writer", END)
+    graph = StateGraph(State)
+    previous = START
+    for step, label in [
+        (plan, "Planner"),
+        (gather, "Search Agent"),
+        (retrieve, "Reader / RAG Agent"),
+        (extract, "Extraction Agent"),
+        (analyse, "Risk / Opportunity Agent"),
+        (write, "Briefing Writer"),
+    ]:
+        name = "step_" + step.__name__
+        graph.add_node(name, traced(step, label))
+        graph.add_edge(previous, name)
+        previous = name
+    graph.add_edge(previous, END)
     return graph.compile()
 
 
-def run_briefing(topic: str) -> Briefing:
-    cleaned = topic.strip()
-    if not cleaned:
-        raise ValueError("A company name or research topic is required.")
+GRAPH = build_graph()
 
-    final_state: ResearchState = build_graph().invoke({"topic": cleaned, "agent_events": []})
+
+def run_briefing(
+    topic: str,
+    *,
+    sources: list[SourceDocument] | None = None,
+    archive: str | None = None,
+    live: bool = False,
+) -> Briefing:
+    topic = topic.strip()
+    if not 1 <= len(topic) <= 300:
+        raise ValueError("Enter a question of 1 to 300 characters.")
+    if sum([sources is not None, archive is not None, live]) != 1:
+        raise ValueError("Choose exactly one source mode.")
+    if sources is not None and not 1 <= len(sources) <= 12:
+        raise ValueError("Supply 1 to 12 sources.")
+    mode = "live" if live else "provided" if sources is not None else "archive"
+    s = GRAPH.invoke(
+        {
+            "topic": topic,
+            "mode": mode,
+            "sources": sources or [],
+            "archive": archive or "",
+            "events": [],
+            "warnings": [],
+        }
+    )
     return Briefing(
-        topic=cleaned,
+        topic=topic,
+        mode=mode,
         generated_at=datetime.now(timezone.utc),
-        executive_summary=final_state["executive_summary"],
-        key_facts=final_state["key_facts"],
-        metrics=final_state["metrics"],
-        risks=final_state["risks"],
-        opportunities=final_state["opportunities"],
-        sentiment=final_state["sentiment"],
-        sources=final_state["sources"],
-        agent_events=final_state["agent_events"],
+        queries=s["plan"].queries,
+        executive_summary=s["executive_summary"],
+        key_facts=[ExtractedFact(fact=e.quote, evidence=e) for e in s["matches"]],
+        sentiment=score_sentiment(s["risks"], s["opportunities"]),
+        agent_events=s["events"],
+        **{k: s[k] for k in ("metrics", "risks", "opportunities", "sources", "warnings")},
     )

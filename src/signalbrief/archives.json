@@ -1,0 +1,42 @@
+{
+  "NVIDIA": [
+    {
+      "title": "NVIDIA · Q4 FY2025",
+      "published_at": "2025-02-26",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
+      "content": "Data center revenue reached $35.6 billion in Q4 FY2025. Year-over-year growth in the data center business was 93%. Total revenue reached $39.3 billion in Q4 FY2025."
+    },
+    {
+      "title": "NVIDIA · Q1 FY2026",
+      "published_at": "2025-05-28",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026",
+      "content": "Data center revenue reached $39.1 billion in Q1 FY2026. Year-over-year growth in the data center business was 73%. Total revenue reached $44.1 billion in Q1 FY2026. New export restrictions on H20 chips led to a $4.5 billion inventory and purchase commitment charge. GAAP gross margin fell to 60.5% in Q1 FY2026."
+    },
+    {
+      "title": "NVIDIA · Q2 FY2026",
+      "published_at": "2025-08-27",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+      "content": "Data center revenue reached $41.1 billion in Q2 FY2026. Year-over-year growth in the data center business was 56%. Total revenue reached $46.7 billion in Q2 FY2026. NVIDIA reported no H20 sales to customers in China during Q2 FY2026. GAAP gross margin recovered to 72.4% in Q2 FY2026."
+    }
+  ],
+  "Microsoft": [
+    {
+      "title": "Microsoft · Q2 FY2025",
+      "published_at": "2025-01-29",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q2/press-release-webcast",
+      "content": "Microsoft Cloud revenue reached $40.9 billion in Q2 FY2025. Year-over-year growth in Azure and other cloud services was 31%. Total revenue reached $69.6 billion in Q2 FY2025. Operating income reached $31.7 billion in Q2 FY2025."
+    },
+    {
+      "title": "Microsoft · Q3 FY2025",
+      "published_at": "2025-04-30",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q3/press-release-webcast",
+      "content": "Microsoft Cloud revenue reached $42.4 billion in Q3 FY2025. Year-over-year growth in Azure and other cloud services was 33%. Total revenue reached $70.1 billion in Q3 FY2025. Operating income reached $32.0 billion in Q3 FY2025."
+    },
+    {
+      "title": "Microsoft · Q4 FY2025",
+      "published_at": "2025-07-30",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast",
+      "content": "Microsoft Cloud revenue reached $46.7 billion in Q4 FY2025. Year-over-year growth in Azure and other cloud services was 39%. Total revenue reached $76.4 billion in Q4 FY2025. Operating income reached $34.3 billion in Q4 FY2025."
+    }
+  ]
+}

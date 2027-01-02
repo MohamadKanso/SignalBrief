@@ -1,0 +1,18 @@
+{
+  "ignore": "a an and are as at be between by can did do does during for from give had has have how in is it last latest me much of on or over past please quarter quarterly quarters report reported show tell the their these this three to trend was were what when which why with year years change changed compare across vs versus",
+  "aliases": {
+    "centre":"center","centres":"center","centers":"center","revenues":"revenue","margins":"margin",
+    "grew":"growth","grow":"growth","growing":"growth","yoy":"growth","charges":"charge",
+    "exports":"export","restrictions":"restriction","costs":"cost","profits":"profit"
+  },
+  "number": "(?:[+−-]?[$£€]\\s?[+−-]?\\d[\\d,]*(?:\\.\\d+)?(?:\\s?(?:trillion|billion|million|thousand|bn|mn|[kmbt])\\b)?|[+−-]?\\d[\\d,]*(?:\\.\\d+)?\\s?(?:%|(?:percent|percentage points?|basis points?|bps|trillion|billion|million|thousand|bn|mn)\\b))",
+  "series": {
+    "Data center revenue":"Data center revenue",
+    "Microsoft Cloud revenue":"Microsoft Cloud revenue",
+    "Year-over-year growth in the data center":"Data center growth (YoY)",
+    "Year-over-year growth in Azure":"Azure and other cloud services growth (YoY)",
+    "Total revenue":"Total revenue",
+    "Operating income":"Operating income",
+    "GAAP gross margin":"GAAP gross margin"
+  }
+}
