@@ -21,4 +21,6 @@ def read_inputs(raw: bytes) -> tuple[str, dict]:
     for name, docs in archives().items():
         if sources == docs:
             return topic, {"archive": name}
+        if sources == [doc for doc in docs if doc in sources]:
+            return topic, {"archive": name, "dates": [s.published_at for s in sources]}
     return topic, {"sources": sources}

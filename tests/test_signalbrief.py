@@ -135,3 +135,12 @@ def test_partial_number_is_not_a_citation():
     data["metrics"][0]["value"] = "0.5%"
     with pytest.raises(ValidationError):
         Briefing.model_validate(data)
+
+
+def test_subset_replay():
+    b = run_briefing("data center revenue", archive="NVIDIA", dates=["2025-05-28", "2025-08-27"])
+    topic, opts = read_inputs(b.model_dump_json().encode())
+    assert "up $2.0 billion" in b.executive_summary
+    assert run_briefing(topic, **opts).executive_summary == b.executive_summary
+    with pytest.raises(ValueError):
+        run_briefing(topic, archive="NVIDIA", dates=["bad"])

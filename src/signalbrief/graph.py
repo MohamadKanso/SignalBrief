@@ -33,6 +33,7 @@ class State(TypedDict, total=False):
     topic: str
     mode: str
     archive: str
+    dates: list[str] | None
     sources: list[SourceDocument]
     plan: SearchPlan
     warnings: list[str]
@@ -58,6 +59,11 @@ def gather(s: State):
         docs = archives().get(s["archive"], [])
         if not docs:
             raise ValueError("Choose NVIDIA or Microsoft.")
+        dates = s["dates"]
+        if dates is not None:
+            docs = [doc for doc in docs if doc.published_at in dates]
+            if not docs or len(docs) != len(dates):
+                raise ValueError("Select valid release dates from the archive.")
         return {"sources": docs}
     return {"sources": dedupe(s["sources"])}
 
@@ -129,12 +135,15 @@ def run_briefing(
     sources: list[SourceDocument] | None = None,
     archive: str | None = None,
     live: bool = False,
+    dates: list[str] | None = None,
 ) -> Briefing:
     topic = topic.strip()
     if not 1 <= len(topic) <= 300:
         raise ValueError("Enter a question of 1 to 300 characters.")
     if sum([sources is not None, archive is not None, live]) != 1:
         raise ValueError("Choose exactly one source mode.")
+    if dates is not None and archive is None:
+        raise ValueError("Release dates require an archive.")
     if sources is not None and not 1 <= len(sources) <= 12:
         raise ValueError("Supply 1 to 12 sources.")
     mode = "live" if live else "provided" if sources is not None else "archive"
@@ -144,6 +153,7 @@ def run_briefing(
             "mode": mode,
             "sources": sources or [],
             "archive": archive or "",
+            "dates": dates,
             "events": [],
             "warnings": [],
         }

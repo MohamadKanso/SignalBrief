@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SignalBrief logo">
-  <rect width="64" height="64" rx="14" fill="#111827"/>
-  <path d="M16 42 30 24l9 9 9-14" fill="none" stroke="#5eead4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="16" cy="42" r="4" fill="#60a5fa"/>
-  <circle cx="30" cy="24" r="4" fill="#60a5fa"/>
-  <circle cx="39" cy="33" r="4" fill="#60a5fa"/>
-  <circle cx="48" cy="19" r="4" fill="#60a5fa"/>
-</svg>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true"><path d="M8 10C59 10 45 40 80 40S110 40 151 40" stroke="#5adfdb" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="10" r="4" fill="#3ab8b3"/><path d="M8 22C59 22 45 40 80 40S110 40 151 40" stroke="#5adfdb" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="22" r="4" fill="#3ab8b3"/><path d="M8 34C59 34 45 40 80 40S110 40 151 40" stroke="#5adfdb" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="34" r="4" fill="#3ab8b3"/><path d="M8 46C59 46 45 40 80 40S110 40 151 40" stroke="#3ab8b3" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="46" r="4" fill="#bcf2f0"/><path d="M8 58C59 58 45 40 80 40S110 40 151 40" stroke="#3ab8b3" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="58" r="4" fill="#bcf2f0"/><path d="M8 70C59 70 45 40 80 40S110 40 151 40" stroke="#3ab8b3" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="70" r="4" fill="#bcf2f0"/><circle cx="81" cy="40" fill="#bcf2f0" r="9.6" opacity=".13"/><circle cx="81" cy="40" r="3.9" fill="#bcf2f0"/><circle cx="151" cy="40" fill="#e3faf9" r="9.3" opacity=".13"/><circle cx="151" cy="40" r="3.8" fill="#e3faf9"/></svg>
