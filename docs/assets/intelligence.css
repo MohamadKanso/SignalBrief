@@ -152,7 +152,7 @@ form > small {
 article,
 .lead {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  grid-template-columns: 1fr;
   gap: 1px;
   background: #282929;
   margin: 14px 0;
@@ -273,10 +273,20 @@ summary {
   background: #222;
   color: #fff;
 }
-@container (max-width:780px) {
+@container (min-width:781px) {
   article {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-wrap: wrap;
   }
+  article > div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  article > .answer, article > .gap {
+    flex-basis: 100%;
+  }
+}
+@container (max-width:780px) {
   .input {
     padding: 16px;
   }
