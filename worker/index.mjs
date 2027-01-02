@@ -161,6 +161,10 @@ function safe(row) {
 }
 function prose(value) {
   return value
+    .replace(
+      /\s*\[(?:refs?|references?|sources?)\s*:?\s*(?:\[\s*\])?\s*\]/gi,
+      "",
+    )
     .replace(/,?\s*\brefs\b\s*(?:\[\])?\s*([.!?])?$/i, "$1")
     .replace(/^The evidence gap is (?:the )?/i, "")
     .trim();
@@ -173,10 +177,13 @@ export function review(report, rows) {
     const inline = [];
     const text = prose(
       item.text
-        .replace(/\s*\[(\d+(?:,\s*\d+)*)\]/g, (_, ids) => {
-          inline.push(...ids.split(",").map(Number));
-          return "";
-        })
+        .replace(
+          /\s*\[(?:(?:refs?|references?|sources?)\s*:\s*)?(\d+(?:,\s*\d+)*)\]/gi,
+          (_, ids) => {
+            inline.push(...ids.split(",").map(Number));
+            return "";
+          },
+        )
         .trim(),
     );
     const refs = [...new Set([...item.refs, ...inline])];

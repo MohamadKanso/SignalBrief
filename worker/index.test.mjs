@@ -30,6 +30,12 @@ test("citations are real IDs, numbers must be in the cited record", () => {
     "Revenue $14 billion.",
   );
   assert.equal(check("Profit rose, refs.", [1]).text, "Profit rose.");
+  assert.equal(check("Profit rose [refs: [1]].", [1]).text, "Profit rose.");
+  assert.equal(check("Profit rose [refs:].", [1]).text, "Profit rose.");
+  assert.equal(
+    review({ gap: "Missing data [refs: []]" }, rows).gap,
+    "Missing data",
+  );
   for (const [text, refs] of [
     ["Invalid", [9]],
     ["Fake [6]", [1]],
